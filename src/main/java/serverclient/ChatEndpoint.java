@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 import jakarta.websocket.OnClose;
+import jakarta.websocket.OnError;
 import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
 import jakarta.websocket.Session;
@@ -17,26 +18,46 @@ import jakarta.websocket.server.ServerEndpoint;
 public class ChatEndpoint {
 
 
+    /*
+     * Chat clients:
+     *
+     * Session -> Username
+     */
+
     private static final Map<Session, String> clients =
             new ConcurrentHashMap<>();
 
+
+    /*
+     * Dashboard connections
+     */
 
     private static final Set<Session> dashboards =
             new CopyOnWriteArraySet<>();
 
 
+    /*
+     * New WebSocket connection
+     */
 
     @OnOpen
     public void onOpen(Session session) {
 
-        clients.put(session, "Unknown");
+        clients.put(
+                session,
+                "Unknown"
+        );
 
         System.out.println(
-                "Connection opened: " + session.getId()
+                "CONNECTED: "
+                + session.getId()
         );
     }
 
 
+    /*
+     * Receive message
+     */
 
     @OnMessage
     public void onMessage(
@@ -45,23 +66,26 @@ public class ChatEndpoint {
 
 
         System.out.println(
-                "Received from "
-                + session.getId()
-                + ": "
+                "RECEIVED: "
                 + message
         );
 
 
-        // DASHBOARD REGISTRATION
+        /*
+         * Dashboard registration
+         */
 
-        if (message.equals("REGISTER_DASHBOARD")) {
+        if (message.equals(
+                "REGISTER_DASHBOARD"
+        )) {
 
             clients.remove(session);
 
             dashboards.add(session);
 
             System.out.println(
-                    "Dashboard registered"
+                    "DASHBOARD CONNECTED: "
+                    + session.getId()
             );
 
             sendClientList();
@@ -70,22 +94,25 @@ public class ChatEndpoint {
         }
 
 
+        /*
+         * Username registration
+         */
 
-        // USER REGISTRATION
+        if (message.startsWith(
+                "REGISTER_NAME:"
+        )) {
 
-        if (message.startsWith("REGISTER_NAME:")) {
-
-
-            String username = message
-                    .substring(
+            String username =
+                    message.substring(
                             "REGISTER_NAME:".length()
-                    )
-                    .trim();
+                    ).trim();
 
 
             if (username.isEmpty()) {
 
-                username = "Client-" + session.getId();
+                username =
+                        "User-"
+                        + session.getId();
             }
 
 
@@ -96,13 +123,14 @@ public class ChatEndpoint {
 
 
             System.out.println(
-                    "Username registered: "
+                    "USER REGISTERED: "
                     + username
             );
 
 
-            broadcastChat(
-                    username + " joined the chat"
+            broadcastSystemMessage(
+                    username
+                    + " joined the chat"
             );
 
 
@@ -112,58 +140,59 @@ public class ChatEndpoint {
         }
 
 
-
-        // NORMAL MESSAGE
+        /*
+         * Normal chat message
+         */
 
         String username =
-                clients.getOrDefault(
-                        session,
-                        "Unknown"
-                );
+                clients.get(session);
 
 
-        if (!username.equals("Unknown")) {
+        if (username == null ||
+                username.equals("Unknown")) {
 
-            broadcastChat(
-                    username + ": " + message
-            );
+            return;
         }
 
+
+        broadcastChatMessage(
+                username,
+                message
+        );
     }
 
 
+    /*
+     * Client disconnected
+     */
 
     @OnClose
-    public void onClose(Session session) {
+    public void onClose(
+            Session session) {
 
-
-        // Dashboard closing
 
         if (dashboards.remove(session)) {
 
             System.out.println(
-                    "Dashboard disconnected"
+                    "DASHBOARD DISCONNECTED"
             );
 
             return;
         }
 
 
-
-        // Client closing
-
         String username =
                 clients.remove(session);
 
 
         if (username != null &&
-            !username.equals("Unknown")) {
+                !username.equals("Unknown")) {
 
 
-            broadcastChat(
-                    username + " left the chat"
+            broadcastSystemMessage(
+                    username
+                    + " left the chat"
             );
-
         }
 
 
@@ -171,52 +200,108 @@ public class ChatEndpoint {
 
 
         System.out.println(
-                "Disconnected: "
+                "DISCONNECTED: "
                 + session.getId()
         );
-
     }
 
 
+    /*
+     * WebSocket error
+     */
 
-    private void broadcastChat(String text) {
+    @OnError
+    public void onError(
+            Session session,
+            Throwable error) {
+
+
+        System.out.println(
+                "WEBSOCKET ERROR: "
+                + error.getMessage()
+        );
+    }
+
+
+    /*
+     * Broadcast normal chat message
+     */
+
+    private void broadcastChatMessage(
+            String username,
+            String message) {
 
 
         String json =
-
                 "{"
                 + "\"type\":\"chat\","
+                + "\"username\":\""
+                + escape(username)
+                + "\","
                 + "\"text\":\""
-                + escape(text)
+                + escape(message)
                 + "\""
                 + "}";
 
 
-        for (Session client : clients.keySet()) {
+        sendToAllClients(json);
+    }
+
+
+    /*
+     * Broadcast system notification
+     */
+
+    private void broadcastSystemMessage(
+            String message) {
+
+
+        String json =
+                "{"
+                + "\"type\":\"system\","
+                + "\"text\":\""
+                + escape(message)
+                + "\""
+                + "}";
+
+
+        sendToAllClients(json);
+    }
+
+
+    /*
+     * Send message to all chat clients
+     */
+
+    private void sendToAllClients(
+            String message) {
+
+
+        for (Session client :
+                clients.keySet()) {
 
 
             if (client.isOpen()) {
 
-
                 try {
 
-                    client.getBasicRemote()
-                          .sendText(json);
+                    client
+                        .getBasicRemote()
+                        .sendText(message);
 
-                }
-
-                catch (IOException e) {
+                } catch (IOException e) {
 
                     e.printStackTrace();
                 }
-
             }
-
         }
-
     }
 
 
+    /*
+     * Send active-client information
+     * to dashboards
+     */
 
     private void sendClientList() {
 
@@ -225,15 +310,10 @@ public class ChatEndpoint {
                 new StringBuilder();
 
 
-        json.append("{");
-
         json.append(
-                "\"type\":\"clients\","
-        );
-
-
-        json.append(
-                "\"clients\":["
+                "{"
+                + "\"type\":\"clients\","
+                + "\"clients\":["
         );
 
 
@@ -242,9 +322,8 @@ public class ChatEndpoint {
         int activeCount = 0;
 
 
-
-        for (Map.Entry<Session, String> entry
-                : clients.entrySet()) {
+        for (Map.Entry<Session, String> entry :
+                clients.entrySet()) {
 
 
             String username =
@@ -252,8 +331,7 @@ public class ChatEndpoint {
 
 
             if (username == null ||
-                username.equals("Unknown") ||
-                username.trim().isEmpty()) {
+                    username.equals("Unknown")) {
 
                 continue;
             }
@@ -267,7 +345,6 @@ public class ChatEndpoint {
 
             json.append("{");
 
-
             json.append(
                     "\"username\":\""
             );
@@ -279,19 +356,19 @@ public class ChatEndpoint {
             json.append("\",");
 
 
-
             json.append(
                     "\"clientId\":\""
             );
 
             json.append(
                     escape(
-                            entry.getKey().getId()
+                            entry
+                            .getKey()
+                            .getId()
                     )
             );
 
             json.append("\"");
-
 
             json.append("}");
 
@@ -299,13 +376,10 @@ public class ChatEndpoint {
             first = false;
 
             activeCount++;
-
         }
 
 
-
         json.append("],");
-
 
         json.append(
                 "\"activeCount\":"
@@ -313,63 +387,68 @@ public class ChatEndpoint {
 
         json.append(activeCount);
 
-
         json.append("}");
 
 
-
-        String message =
+        String data =
                 json.toString();
 
 
-
-        System.out.println(
-                "Dashboard JSON: "
-                + message
-        );
-
-
-
-        for (Session dashboard : dashboards) {
+        for (Session dashboard :
+                dashboards) {
 
 
             if (dashboard.isOpen()) {
 
-
                 try {
 
                     dashboard
-                            .getBasicRemote()
-                            .sendText(message);
+                        .getBasicRemote()
+                        .sendText(data);
 
-                }
-
-                catch (IOException e) {
+                } catch (IOException e) {
 
                     e.printStackTrace();
                 }
-
             }
+        }
+    }
 
+
+    /*
+     * Escape JSON special characters
+     */
+
+    private String escape(
+            String value) {
+
+
+        if (value == null) {
+
+            return "";
         }
 
+
+        return value
+
+                .replace(
+                        "\\",
+                        "\\\\"
+                )
+
+                .replace(
+                        "\"",
+                        "\\\""
+                )
+
+                .replace(
+                        "\n",
+                        "\\n"
+                )
+
+                .replace(
+                        "\r",
+                        "\\r"
+                );
     }
-
-
-
-    private String escape(String text) {
-
-
-        return text
-
-                .replace("\\", "\\\\")
-
-                .replace("\"", "\\\"")
-
-                .replace("\n", "\\n")
-
-                .replace("\r", "\\r");
-
-    }
-
 }

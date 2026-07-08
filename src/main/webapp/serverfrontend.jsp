@@ -5,488 +5,419 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>Chat Server Dashboard</title>
+    <title>Chat Server Dashboard</title>
 
 
-<style>
+    <style>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
 
-body {
+        body {
+            font-family: Arial, sans-serif;
+            background: #ecfdf5;
+            color: #16352a;
+            min-height: 100vh;
+        }
 
-    font-family: Arial, sans-serif;
 
-    background: #ecfdf5;
+        header {
+            background: #bbf7d0;
+            padding: 22px 6%;
 
-    color: #16352a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
 
-    min-height: 100vh;
-}
+            border-bottom: 1px solid #a7f3d0;
+        }
 
 
-/* ================= HEADER ================= */
+        .title h1 {
+            font-size: 26px;
+            color: #052e16;
+        }
 
-header {
 
-    background: #bbf7d0;
+        .title p {
+            margin-top: 6px;
+            color: #166534;
+            font-size: 14px;
+        }
 
-    padding: 22px 6%;
 
-    display: flex;
+        .server-status {
 
-    justify-content: space-between;
+            padding: 10px 18px;
 
-    align-items: center;
+            border-radius: 25px;
 
-    border-bottom: 1px solid #a7f3d0;
-}
+            font-weight: bold;
 
+            display: flex;
 
-.title h1 {
+            align-items: center;
 
-    font-size: 26px;
+            gap: 8px;
+        }
 
-    color: #04251a;
-}
 
+        .status-dot {
 
-.title p {
+            width: 10px;
 
-    margin-top: 6px;
+            height: 10px;
 
-    color: #164e3b;
+            border-radius: 50%;
+        }
 
-    font-size: 14px;
-}
 
+        .status-connected {
 
-/* ================= SERVER STATUS ================= */
+            background: #16a34a;
 
+            color: white;
+        }
 
-.server-status {
 
-    padding: 9px 16px;
+        .status-connected .status-dot {
 
-    border-radius: 25px;
+            background: #86efac;
+        }
 
-    font-weight: bold;
 
-    display: inline-flex;
+        .status-disconnected {
 
-    align-items: center;
+            background: #dc2626;
 
-    gap: 10px;
-}
+            color: white;
+        }
 
 
-.status-dot {
+        .status-disconnected .status-dot {
 
-    width: 11px;
+            background: #fecaca;
+        }
 
-    height: 11px;
 
-    border-radius: 50%;
+        .status-connecting {
 
-    display: inline-block;
-}
+            background: #f59e0b;
 
+            color: white;
+        }
 
-.status-connected {
 
-    background: #16a34a;
+        .status-connecting .status-dot {
 
-    color: white;
-}
+            background: #fde68a;
+        }
 
 
-.status-connected .status-dot {
+        .container {
 
-    background: #86efac;
+            width: 92%;
 
-    box-shadow: 0 0 8px #86efac;
-}
+            max-width: 1400px;
 
+            margin: 35px auto;
+        }
 
-.status-disconnected {
 
-    background: #dc2626;
+        .cards {
 
-    color: white;
-}
+            display: grid;
 
+            grid-template-columns:
+                repeat(4, 1fr);
 
-.status-disconnected .status-dot {
+            gap: 20px;
+        }
 
-    background: #fca5a5;
 
-    box-shadow: 0 0 8px #fca5a5;
-}
+        .card {
 
+            background: white;
 
-.status-connecting {
+            border: 1px solid #bbf7d0;
 
-    background: #f59e0b;
+            border-radius: 14px;
 
-    color: white;
-}
+            padding: 25px;
 
+            box-shadow:
+                0 3px 10px
+                rgba(0,0,0,0.05);
+        }
 
-.status-connecting .status-dot {
 
-    background: #fde68a;
+        .card p {
 
-    box-shadow: 0 0 8px #fde68a;
-}
+            color: #166534;
 
+            font-size: 14px;
 
-/* ================= CONTAINER ================= */
+            margin-bottom: 12px;
+        }
 
 
-.container {
+        .card h2 {
 
-    width: 90%;
+            font-size: 32px;
+        }
 
-    max-width: 1400px;
 
-    margin: 35px auto;
-}
+        .blue {
+            color: #0284c7;
+        }
 
 
-/* ================= CARDS ================= */
+        .purple {
+            color: #9333ea;
+        }
 
 
-.cards {
+        .green {
+            color: #16a34a;
+        }
 
-    display: grid;
 
-    grid-template-columns: repeat(4, 1fr);
+        .orange {
+            color: #ea580c;
+        }
 
-    gap: 20px;
-}
 
+        .clients-panel {
 
-.card {
+            margin-top: 30px;
 
-    background: white;
+            background: white;
 
-    border: 1px solid #bbf7d0;
+            border-radius: 14px;
 
-    border-radius: 14px;
+            overflow: hidden;
 
-    padding: 25px;
+            border: 1px solid #bbf7d0;
 
-    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-}
+            box-shadow:
+                0 4px 14px
+                rgba(0,0,0,0.06);
+        }
 
 
-.card p {
+        .panel-header {
 
-    color: #164e3b;
+            padding: 24px;
 
-    font-size: 14px;
+            background: #14532d;
 
-    margin-bottom: 14px;
-}
+            color: white;
 
+            display: flex;
 
-.card h2 {
+            justify-content: space-between;
 
-    font-size: 32px;
-}
+            align-items: center;
+        }
 
 
-.blue {
+        .panel-header p {
 
-    color: #0ea5e9;
-}
+            margin-top: 6px;
 
+            color: #bbf7d0;
 
-.green {
+            font-size: 14px;
+        }
 
-    color: #16a34a;
-}
 
+        .live {
 
-.purple {
+            color: #86efac;
 
-    color: #9333ea;
-}
+            font-weight: bold;
 
+            font-size: 14px;
+        }
 
-.orange {
 
-    color: #f59e0b;
-}
+        table {
 
+            width: 100%;
 
-/* ================= CLIENT PANEL ================= */
+            border-collapse: collapse;
+        }
 
 
-.clients-panel {
+        th {
 
-    background: white;
+            padding: 16px;
 
-    border: 1px solid #bbf7d0;
+            text-align: left;
 
-    border-radius: 14px;
+            background: #16a34a;
 
-    margin-top: 30px;
+            color: white;
 
-    overflow: hidden;
+            font-size: 12px;
+        }
 
-    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-}
 
+        td {
 
-.panel-header {
+            padding: 17px 16px;
 
-    padding: 25px;
+            color: #16352a;
 
-    display: flex;
+            border-bottom:
+                1px solid #dcfce7;
+        }
 
-    justify-content: space-between;
 
-    align-items: center;
+        tbody tr:nth-child(even) td {
 
-    background: #14532d;
+            background: #f0fdf4;
+        }
 
-    color: white;
-}
 
+        tbody tr:hover td {
 
-.panel-header h2 {
+            background: #dcfce7;
+        }
 
-    color: white;
-}
 
+        .user {
 
-.panel-header p {
+            display: flex;
 
-    color: #dcfce7;
+            align-items: center;
 
-    margin-top: 6px;
+            gap: 10px;
+        }
 
-    font-size: 14px;
-}
 
+        .avatar {
 
-.live {
+            width: 40px;
 
-    color: #86efac;
+            height: 40px;
 
-    font-size: 14px;
+            border-radius: 50%;
 
-    font-weight: bold;
-}
+            background: #16a34a;
 
+            color: white;
 
-/* ================= TABLE ================= */
+            display: flex;
 
+            align-items: center;
 
-table {
+            justify-content: center;
 
-    width: 100%;
+            font-weight: bold;
+        }
 
-    border-collapse: collapse;
 
-    background: white;
-}
+        .online {
 
+            color: #15803d;
 
-th {
+            font-weight: bold;
 
-    padding: 16px 20px;
+            display: flex;
 
-    text-align: left;
+            align-items: center;
 
-    background: #16a34a;
+            gap: 6px;
+        }
 
-    color: white;
 
-    font-size: 12px;
+        .dot {
 
-    font-weight: bold;
+            width: 9px;
 
-    letter-spacing: 0.3px;
-}
+            height: 9px;
 
+            background: #22c55e;
 
-td {
+            border-radius: 50%;
+        }
 
-    padding: 18px 20px;
 
-    color: #16352a;
+        .empty-row td {
 
-    background: white;
+            text-align: center;
 
-    border-bottom: 1px solid #d7eee3;
+            padding: 35px;
 
-    font-size: 14px;
-}
+            color: #64748b;
+        }
 
 
-tbody tr:nth-child(even) td {
+        footer {
 
-    background: #f0fdf4;
-}
+            text-align: center;
 
+            padding: 30px;
 
-tbody tr:hover td {
+            color: #166534;
+        }
 
-    background: #dcfce7;
-}
 
+        @media (max-width: 900px) {
 
-/* ================= USER ================= */
 
+            .cards {
 
-.user {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
 
-    display: flex;
 
-    align-items: center;
+            .clients-panel {
 
-    gap: 12px;
-}
+                overflow-x: auto;
+            }
 
 
-.avatar {
+            table {
 
-    width: 40px;
+                min-width: 750px;
+            }
 
-    height: 40px;
+        }
 
-    min-width: 40px;
 
-    border-radius: 50%;
+        @media (max-width: 600px) {
 
-    background: #16a34a;
 
-    color: white;
+            .cards {
 
-    display: flex;
+                grid-template-columns: 1fr;
+            }
 
-    align-items: center;
 
-    justify-content: center;
+            header {
 
-    font-weight: bold;
+                flex-direction: column;
 
-    font-size: 16px;
-}
+                align-items: flex-start;
 
+                gap: 15px;
+            }
 
-.user strong {
+        }
 
-    color: #16352a;
-
-    font-weight: 600;
-}
-
-
-/* ================= ONLINE STATUS ================= */
-
-
-.online {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 7px;
-
-    color: #15803d;
-
-    font-weight: bold;
-
-    font-size: 13px;
-}
-
-
-.dot {
-
-    width: 9px;
-
-    height: 9px;
-
-    background: #22c55e;
-
-    border-radius: 50%;
-
-    box-shadow: 0 0 6px #22c55e;
-}
-
-
-/* ================= FOOTER ================= */
-
-
-footer {
-
-    text-align: center;
-
-    color: #164e3b;
-
-    padding: 30px;
-
-    font-size: 13px;
-}
-
-
-/* ================= RESPONSIVE ================= */
-
-
-@media (max-width: 1000px) {
-
-    .cards {
-
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-
-    .clients-panel {
-
-        overflow-x: auto;
-    }
-
-
-    table {
-
-        min-width: 900px;
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .cards {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    header {
-
-        flex-direction: column;
-
-        gap: 18px;
-
-        align-items: flex-start;
-    }
-
-}
-
-</style>
+    </style>
 
 </head>
 
@@ -494,847 +425,1071 @@ footer {
 <body>
 
 
-<!-- ================= HEADER ================= -->
-
-
 <header>
 
 
-<div class="title">
-
-    <h1>
-        Chat Server Dashboard
-    </h1>
-
-    <p>
-        Multi-client WebSocket connection monitoring system
-    </p>
-
-</div>
+    <div class="title">
 
 
-
-<div
-    class="server-status status-connecting"
-    id="serverStatus">
-
-
-    <span class="status-dot"></span>
+        <h1>
+            Chat Server Dashboard
+        </h1>
 
 
-    <span class="status-text">
-
-        CONNECTING...
-
-    </span>
+        <p>
+            Multi-client WebSocket monitoring system
+        </p>
 
 
-</div>
+    </div>
+
+
+    <div id="serverStatus"
+         class="server-status status-connecting">
+
+
+        <span class="status-dot"></span>
+
+
+        <span class="status-text">
+
+            CONNECTING...
+
+        </span>
+
+
+    </div>
 
 
 </header>
 
 
 
-<!-- ================= MAIN CONTAINER ================= -->
-
-
 <div class="container">
 
 
-<!-- ================= CARDS ================= -->
+    <div class="cards">
 
 
-<div class="cards">
+        <div class="card">
 
 
-    <div class="card">
+            <p>
+                ACTIVE CLIENTS
+            </p>
 
-        <p>
-            ACTIVE CLIENTS
-        </p>
 
-        <h2
-            class="blue"
-            id="activeCount">
+            <h2 id="activeCount"
+                class="blue">
 
-            0
+                0
 
-        </h2>
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="card">
+
+
+            <p>
+                MAX CLIENTS
+            </p>
+
+
+            <h2 class="purple">
+
+                10
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="card">
+
+
+            <p>
+                AVAILABLE SLOTS
+            </p>
+
+
+            <h2 id="availableSlots"
+                class="green">
+
+                10
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="card">
+
+
+            <p>
+                SERVER PORT
+            </p>
+
+
+            <h2 class="orange">
+
+                8081
+
+            </h2>
+
+
+        </div>
+
 
     </div>
 
 
 
-    <div class="card">
-
-        <p>
-            MAX CLIENTS
-        </p>
-
-        <h2 class="purple">
-
-            10
-
-        </h2>
-
-    </div>
+    <div class="clients-panel">
 
 
-
-    <div class="card">
-
-        <p>
-            AVAILABLE SLOTS
-        </p>
-
-        <h2
-            class="green"
-            id="availableSlots">
-
-            10
-
-        </h2>
-
-    </div>
+        <div class="panel-header">
 
 
+            <div>
 
-    <div class="card">
 
-        <p>
-            SERVER PORT
-        </p>
+                <h2>
 
-        <h2 class="orange">
+                    Currently Active Clients
 
-            8081
+                </h2>
 
-        </h2>
+
+                <p>
+
+                    Connected WebSocket chat clients
+
+                </p>
+
+
+            </div>
+
+
+            <div class="live">
+
+                ● LIVE CONNECTIONS
+
+            </div>
+
+
+        </div>
+
+
+
+        <table>
+
+
+            <thead>
+
+
+                <tr>
+
+
+                    <th>
+                        CLIENT NAME
+                    </th>
+
+
+                    <th>
+                        USERNAME
+                    </th>
+
+
+                    <th>
+                        CLIENT ID
+                    </th>
+
+
+                    <th>
+                        CONNECTION
+                    </th>
+
+
+                    <th>
+                        PROTOCOL
+                    </th>
+
+
+                    <th>
+                        STATUS
+                    </th>
+
+
+                </tr>
+
+
+            </thead>
+
+
+
+            <tbody id="clientTable">
+
+
+                <tr class="empty-row">
+
+
+                    <td colspan="6">
+
+                        No clients connected
+
+                    </td>
+
+
+                </tr>
+
+
+            </tbody>
+
+
+        </table>
+
 
     </div>
 
 
 </div>
 
-
-
-<!-- ================= CLIENT TABLE ================= -->
-
-
-<div class="clients-panel">
-
-
-<div class="panel-header">
-
-
-    <div>
-
-        <h2>
-            Currently Active Clients
-        </h2>
-
-        <p>
-            Connected WebSocket clients
-        </p>
-
-    </div>
-
-
-    <div class="live">
-
-        ● LIVE CONNECTIONS
-
-    </div>
-
-
-</div>
-
-
-
-<table>
-
-
-<thead>
-
-
-<tr>
-
-    <th>
-        CLIENT NAME
-    </th>
-
-    <th>
-        USERNAME
-    </th>
-
-    <th>
-        CLIENT ID
-    </th>
-
-    <th>
-        CONNECTION
-    </th>
-
-    <th>
-        PROTOCOL
-    </th>
-
-    <th>
-        CONNECTED AT
-    </th>
-
-    <th>
-        STATUS
-    </th>
-
-</tr>
-
-
-</thead>
-
-
-
-<tbody id="clientTable">
-
-
-<!-- CLIENT DATA WILL BE ADDED HERE -->
-
-
-</tbody>
-
-
-</table>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- ================= FOOTER ================= -->
 
 
 <footer>
 
-Multi-Client WebSocket Server Monitoring Dashboard
+    Multi-Client WebSocket Server Monitoring Dashboard
 
 </footer>
 
 
 
-<!-- ================= JAVASCRIPT ================= -->
-
-
 <script>
 
 
-const MAX_CLIENTS = 10;
+    const MAX_CLIENTS = 10;
 
 
 
-/*
-Create WebSocket address automatically.
-
-Example:
-
-ws://localhost:8081/chatwebapp/chat
-
-or
-
-ws://192.168.1.170:8081/chatwebapp/chat
-*/
-
-
-const protocol =
-
-    window.location.protocol === "https:"
-
-        ? "wss:"
-
-        : "ws:";
+    /*
+     * IMPORTANT:
+     *
+     * No localhost is hardcoded here.
+     *
+     * Example:
+     *
+     * Page:
+     *
+     * http://192.168.1.168:8081/chatwebapp/serverfrontend.jsp
+     *
+     * WebSocket:
+     *
+     * ws://192.168.1.168:8081/chatwebapp/chat
+     */
 
 
+    const wsProtocol =
 
-const ws = new WebSocket(
+        window.location.protocol === "https:"
 
-    protocol +
+            ? "wss:"
 
-    "//" +
-
-    window.location.host +
-
-    "<%= request.getContextPath() %>/chat"
-
-);
+            : "ws:";
 
 
 
-/* ================= SERVER STATUS ================= */
+    const socketUrl =
+
+        wsProtocol
+
+        + "//"
+
+        + window.location.host
+
+        + "<%= request.getContextPath() %>/chat";
 
 
-function setServerStatus(state) {
 
+    console.log(
 
-    const element =
+        "Dashboard connecting to:",
 
-        document.getElementById(
-            "serverStatus"
-        );
-
-
-    element.classList.remove(
-
-        "status-connected",
-
-        "status-disconnected",
-
-        "status-connecting"
+        socketUrl
 
     );
 
 
 
-    if (state === "connected") {
+    const ws =
 
+        new WebSocket(
 
-        element.classList.add(
-
-            "status-connected"
-
-        );
-
-
-        element.querySelector(
-
-            ".status-text"
-
-        ).textContent =
-
-            "CONNECTED";
-
-    }
-
-
-
-    else if (state === "disconnected") {
-
-
-        element.classList.add(
-
-            "status-disconnected"
+            socketUrl
 
         );
 
 
-        element.querySelector(
 
-            ".status-text"
-
-        ).textContent =
-
-            "DISCONNECTED";
-
-    }
+    /*
+     * Change server status
+     */
 
 
+    function setServerStatus(state) {
 
-    else {
+
+        const statusElement =
+
+            document.getElementById(
+
+                "serverStatus"
+
+            );
 
 
-        element.classList.add(
+
+        statusElement.classList.remove(
+
+            "status-connected",
+
+            "status-disconnected",
 
             "status-connecting"
 
         );
 
 
-        element.querySelector(
 
-            ".status-text"
+        if (state === "connected") {
 
-        ).textContent =
 
-            "CONNECTING...";
+            statusElement.classList.add(
+
+                "status-connected"
+
+            );
+
+
+            statusElement
+
+                .querySelector(
+
+                    ".status-text"
+
+                )
+
+                .textContent =
+
+                    "CONNECTED";
+
+        }
+
+
+        else if (state === "disconnected") {
+
+
+            statusElement.classList.add(
+
+                "status-disconnected"
+
+            );
+
+
+            statusElement
+
+                .querySelector(
+
+                    ".status-text"
+
+                )
+
+                .textContent =
+
+                    "DISCONNECTED";
+
+        }
+
+
+        else {
+
+
+            statusElement.classList.add(
+
+                "status-connecting"
+
+            );
+
+
+            statusElement
+
+                .querySelector(
+
+                    ".status-text"
+
+                )
+
+                .textContent =
+
+                    "CONNECTING...";
+
+        }
 
     }
 
-}
+
+
+    /*
+     * Display clients in table
+     */
+
+
+    function displayClients(clients) {
+
+
+        const table =
+
+            document.getElementById(
+
+                "clientTable"
+
+            );
 
 
 
-/* ================= DISPLAY CLIENTS ================= */
+        table.innerHTML = "";
 
 
-function displayClients(clients) {
+
+        /*
+         * No clients
+         */
 
 
-    const table =
+        if (!clients || clients.length === 0) {
 
-        document.getElementById(
-            "clientTable"
+
+            const row =
+
+                document.createElement(
+
+                    "tr"
+
+                );
+
+
+            row.className =
+
+                "empty-row";
+
+
+
+            const cell =
+
+                document.createElement(
+
+                    "td"
+
+                );
+
+
+            cell.colSpan = 6;
+
+
+            cell.textContent =
+
+                "No clients connected";
+
+
+
+            row.appendChild(cell);
+
+
+            table.appendChild(row);
+
+
+
+            document
+
+                .getElementById(
+
+                    "activeCount"
+
+                )
+
+                .textContent = 0;
+
+
+
+            document
+
+                .getElementById(
+
+                    "availableSlots"
+
+                )
+
+                .textContent =
+
+                    MAX_CLIENTS;
+
+
+
+            return;
+
+        }
+
+
+
+        /*
+         * Create one row for each client
+         */
+
+
+        clients.forEach(
+
+            function(client) {
+
+
+                const username =
+
+                    client.username
+
+                    || "Unknown";
+
+
+
+                const clientId =
+
+                    client.clientId
+
+                    || "-";
+
+
+
+                const row =
+
+                    document.createElement(
+
+                        "tr"
+
+                    );
+
+
+
+                /*
+                 * CLIENT NAME
+                 */
+
+
+                const nameCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+
+                const userBox =
+
+                    document.createElement(
+
+                        "div"
+
+                    );
+
+
+                userBox.className =
+
+                    "user";
+
+
+
+                const avatar =
+
+                    document.createElement(
+
+                        "div"
+
+                    );
+
+
+                avatar.className =
+
+                    "avatar";
+
+
+                avatar.textContent =
+
+                    username
+
+                        .charAt(0)
+
+                        .toUpperCase();
+
+
+
+                const name =
+
+                    document.createElement(
+
+                        "strong"
+
+                    );
+
+
+                name.textContent =
+
+                    username;
+
+
+
+                userBox.appendChild(
+
+                    avatar
+
+                );
+
+
+                userBox.appendChild(
+
+                    name
+
+                );
+
+
+                nameCell.appendChild(
+
+                    userBox
+
+                );
+
+
+
+                /*
+                 * USERNAME
+                 */
+
+
+                const usernameCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+                usernameCell.textContent =
+
+                    username;
+
+
+
+                /*
+                 * CLIENT ID
+                 */
+
+
+                const idCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+                idCell.textContent =
+
+                    clientId;
+
+
+
+                /*
+                 * CONNECTION
+                 */
+
+
+                const connectionCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+                connectionCell.textContent =
+
+                    "Browser Client";
+
+
+
+                /*
+                 * PROTOCOL
+                 */
+
+
+                const protocolCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+                protocolCell.textContent =
+
+                    "WebSocket";
+
+
+
+                /*
+                 * STATUS
+                 */
+
+
+                const statusCell =
+
+                    document.createElement(
+
+                        "td"
+
+                    );
+
+
+
+                const onlineStatus =
+
+                    document.createElement(
+
+                        "span"
+
+                    );
+
+
+                onlineStatus.className =
+
+                    "online";
+
+
+
+                const onlineDot =
+
+                    document.createElement(
+
+                        "span"
+
+                    );
+
+
+                onlineDot.className =
+
+                    "dot";
+
+
+
+                onlineStatus.appendChild(
+
+                    onlineDot
+
+                );
+
+
+
+                onlineStatus.appendChild(
+
+                    document.createTextNode(
+
+                        "ONLINE"
+
+                    )
+
+                );
+
+
+
+                statusCell.appendChild(
+
+                    onlineStatus
+
+                );
+
+
+
+                /*
+                 * Add cells to row
+                 */
+
+
+                row.appendChild(
+
+                    nameCell
+
+                );
+
+
+                row.appendChild(
+
+                    usernameCell
+
+                );
+
+
+                row.appendChild(
+
+                    idCell
+
+                );
+
+
+                row.appendChild(
+
+                    connectionCell
+
+                );
+
+
+                row.appendChild(
+
+                    protocolCell
+
+                );
+
+
+                row.appendChild(
+
+                    statusCell
+
+                );
+
+
+
+                /*
+                 * Add row to table
+                 */
+
+
+                table.appendChild(
+
+                    row
+
+                );
+
+            }
+
         );
 
 
+
+        /*
+         * Update cards
+         */
+
+
+        document
+
+            .getElementById(
+
+                "activeCount"
+
+            )
+
+            .textContent =
+
+                clients.length;
+
+
+
+        document
+
+            .getElementById(
+
+                "availableSlots"
+
+            )
+
+            .textContent =
+
+                Math.max(
+
+                    0,
+
+                    MAX_CLIENTS
+
+                    - clients.length
+
+                );
+
+    }
+
+
+
     /*
-    Remove old table rows
-    */
+     * WebSocket connected
+     */
 
 
-    table.innerHTML = "";
-
-
-
-    /*
-    Loop through all clients
-    */
-
-
-    clients.forEach(function(client) {
+    ws.onopen = function() {
 
 
         console.log(
-            "Client received:",
-            client
+
+            "Dashboard connected"
+
         );
 
 
+        setServerStatus(
 
-        /* CREATE ROW */
+            "connected"
 
-
-        const row =
-
-            document.createElement(
-                "tr"
-            );
-
-
-
-        /* ================= CLIENT NAME ================= */
-
-
-        const nameCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-
-        const userBox =
-
-            document.createElement(
-                "div"
-            );
-
-
-        userBox.className = "user";
-
-
-
-        const avatar =
-
-            document.createElement(
-                "div"
-            );
-
-
-        avatar.className = "avatar";
-
-
-
-        avatar.textContent =
-
-            client.username
-
-                ? client.username
-                    .charAt(0)
-                    .toUpperCase()
-
-                : "?";
-
-
-
-        const name =
-
-            document.createElement(
-                "strong"
-            );
-
-
-
-        name.textContent =
-
-            client.username || "Unknown";
-
-
-
-        userBox.appendChild(
-            avatar
         );
 
 
-        userBox.appendChild(
-            name
-        );
+        /*
+         * Register this connection
+         * as dashboard.
+         */
 
 
-        nameCell.appendChild(
-            userBox
-        );
+        ws.send(
 
-
-
-        /* ================= USERNAME ================= */
-
-
-        const usernameCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        usernameCell.textContent =
-
-            client.username || "Unknown";
-
-
-
-        /* ================= CLIENT ID ================= */
-
-
-        const idCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        idCell.textContent =
-
-            client.clientId || "-";
-
-
-
-        /* ================= CONNECTION ================= */
-
-
-        const connectionCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        connectionCell.textContent =
-
-            "Browser Client";
-
-
-
-        /* ================= PROTOCOL ================= */
-
-
-        const protocolCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        protocolCell.textContent =
-
-            "WebSocket";
-
-
-
-        /* ================= CONNECTED TIME ================= */
-
-
-        const connectedCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        connectedCell.textContent =
-
-            "Connected";
-
-
-
-        /* ================= STATUS ================= */
-
-
-        const statusCell =
-
-            document.createElement(
-                "td"
-            );
-
-
-        statusCell.innerHTML =
-
-            '<span class="online">' +
-
-            '<span class="dot"></span>' +
-
-            'ONLINE' +
-
-            '</span>';
-
-
-
-        /* ================= ADD CELLS TO ROW ================= */
-
-
-        row.appendChild(
-            nameCell
-        );
-
-
-        row.appendChild(
-            usernameCell
-        );
-
-
-        row.appendChild(
-            idCell
-        );
-
-
-        row.appendChild(
-            connectionCell
-        );
-
-
-        row.appendChild(
-            protocolCell
-        );
-
-
-        row.appendChild(
-            connectedCell
-        );
-
-
-        row.appendChild(
-            statusCell
-        );
-
-
-
-        /* ================= ADD ROW TO TABLE ================= */
-
-
-        table.appendChild(
-            row
-        );
-
-
-    });
-
-
-
-    /* ================= UPDATE ACTIVE COUNT ================= */
-
-
-    document.getElementById(
-
-        "activeCount"
-
-    ).textContent =
-
-        clients.length;
-
-
-
-    /* ================= UPDATE AVAILABLE SLOTS ================= */
-
-
-    document.getElementById(
-
-        "availableSlots"
-
-    ).textContent =
-
-        Math.max(
-
-            0,
-
-            MAX_CLIENTS -
-
-            clients.length
+            "REGISTER_DASHBOARD"
 
         );
 
-}
-
-
-
-/* ================= INITIAL STATUS ================= */
-
-
-setServerStatus(
-    "connecting"
-);
-
-
-
-/* ================= WEBSOCKET OPEN ================= */
-
-
-ws.onopen = function() {
-
-
-    console.log(
-
-        "Dashboard connected to server"
-
-    );
-
-
-    setServerStatus(
-
-        "connected"
-
-    );
+    };
 
 
 
     /*
-    Tell Java server that this
-    WebSocket is the dashboard.
-    */
+     * Receive server data
+     */
 
 
-    ws.send(
-
-        "REGISTER_DASHBOARD"
-
-    );
-
-};
+    ws.onmessage = function(event) {
 
 
+        console.log(
 
-/* ================= RECEIVE SERVER DATA ================= */
+            "Dashboard received:",
 
+            event.data
 
-ws.onmessage = function(event) {
-
-
-    console.log(
-
-        "Server message:",
-
-        event.data
-
-    );
-
-
-    try {
-
-
-        const data =
-
-            JSON.parse(
-                event.data
-            );
+        );
 
 
 
-        if (data.type === "clients") {
+        try {
 
 
-            console.log(
+            const data =
 
-                "Client list:",
+                JSON.parse(
 
-                data.clients
+                    event.data
 
-            );
+                );
 
 
-            displayClients(
 
-                data.clients
+            if (
+
+                data.type === "clients"
+
+            ) {
+
+
+                displayClients(
+
+                    data.clients
+
+                );
+
+            }
+
+
+        }
+
+
+        catch(error) {
+
+
+            console.error(
+
+                "JSON error:",
+
+                error
 
             );
 
         }
 
+    };
 
-    }
 
 
-    catch(error) {
+    /*
+     * WebSocket error
+     */
+
+
+    ws.onerror = function(error) {
 
 
         console.error(
 
-            "JSON Error:",
+            "Dashboard WebSocket error:",
 
             error
 
         );
 
-    }
 
-};
+        setServerStatus(
 
+            "disconnected"
 
+        );
 
-/* ================= WEBSOCKET ERROR ================= */
-
-
-ws.onerror = function(error) {
-
-
-    console.error(
-
-        "WebSocket error:",
-
-        error
-
-    );
-
-
-    setServerStatus(
-
-        "disconnected"
-
-    );
-
-};
+    };
 
 
 
-/* ================= WEBSOCKET CLOSE ================= */
+    /*
+     * WebSocket disconnected
+     */
 
 
-ws.onclose = function() {
+    ws.onclose = function() {
 
 
-    console.log(
+        console.log(
 
-        "Dashboard WebSocket closed"
+            "Dashboard disconnected"
 
-    );
+        );
 
 
-    setServerStatus(
+        setServerStatus(
 
-        "disconnected"
+            "disconnected"
 
-    );
+        );
 
-};
+    };
 
 
 </script>
